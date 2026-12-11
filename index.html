@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>오늘 저녁 뭐 먹지?</title>
+  <title>오늘 저녁 뭐 먹지? | V2</title>
 
   <style>
     * {
@@ -16,27 +16,44 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #f7f7f7;
+      background: #f3f0ff;
       font-family: Arial, sans-serif;
-      color: #222;
+      color: #252238;
     }
 
     .container {
       width: 100%;
       max-width: 440px;
-      padding: 30px 20px;
+      margin: 20px;
+      padding: 35px 24px;
       text-align: center;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 35px rgba(80, 60, 130, 0.08);
+    }
+
+    .version {
+      display: inline-block;
+      padding: 7px 14px;
+      margin-bottom: 18px;
+      background: #eee8ff;
+      color: #7055c8;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
     h1 {
-      font-size: 26px;
-      margin-bottom: 10px;
+      font-size: 28px;
+      margin: 0 0 12px;
+      letter-spacing: -1px;
     }
 
     .subtitle {
-      color: #777;
+      color: #888;
       font-size: 14px;
-      margin-bottom: 35px;
+      margin-bottom: 30px;
     }
 
     .wheel-container {
@@ -61,30 +78,38 @@
       height: 0;
       border-left: 12px solid transparent;
       border-right: 12px solid transparent;
-      border-top: 22px solid #222;
+      border-top: 22px solid #7055c8;
       z-index: 2;
     }
 
     button {
       width: 100%;
       max-width: 350px;
-      padding: 16px;
-      background: #222;
+      padding: 17px;
+      background: #7055c8;
       color: white;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
     }
 
     button:hover {
-      background: #444;
+      background: #5b43ad;
+      transform: translateY(-2px);
     }
 
     button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+      transform: none;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #252238;
+      outline-offset: 3px;
     }
 
     .result {
@@ -92,6 +117,7 @@
       min-height: 30px;
       font-size: 21px;
       font-weight: bold;
+      color: #7055c8;
     }
 
     .description {
@@ -106,14 +132,23 @@
 
   <main class="container">
 
+    <span class="version">DESIGN V2</span>
+
     <h1>오늘 저녁 뭐 먹지?</h1>
+
     <p class="subtitle">
-      고민될 땐 룰렛을 돌려보세요.
+      오늘의 메뉴, 룰렛으로 결정해 보세요.
     </p>
 
     <div class="wheel-container">
       <div class="pointer"></div>
-      <canvas id="wheel" width="600" height="600"></canvas>
+      <canvas
+        id="wheel"
+        width="600"
+        height="600"
+        role="img"
+        aria-label="피자, 치킨, 마라탕, 탕수육, 햄버거, 샌드위치 룰렛"
+      ></canvas>
     </div>
 
     <button id="spinButton" onclick="spinWheel()">
@@ -121,7 +156,7 @@
     </button>
 
     <div class="result" id="result" aria-live="polite">
-      메뉴를 골라볼까요?
+      오늘은 뭘 먹을까요?
     </div>
 
     <p class="description">
